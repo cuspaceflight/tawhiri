@@ -388,10 +388,10 @@ def _parse_stages(labels, data):
         stage = {}
         stage['stage'] = labels[index]
         stage['trajectory'] = [{
-            'latitude': lat,
-            'longitude': lon,
-            'altitude': alt,
-            'datetime': _timestamp_to_rfc3339(dt),
+            'latitude': round(lat, 4),
+            'longitude': round(lon, 4),
+            'altitude': int(round(alt)),
+            'datetime': _timestamp_to_rfc3339(round(dt)),
             } for dt, lat, lon, alt in leg]
         prediction.append(stage)
     return prediction

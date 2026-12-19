@@ -196,6 +196,8 @@ points. A point consists of a ``latitude`` (decimal degrees), a ``longitude``
 (decimal degrees), an ``altitude`` (metres above sea level) and a ``datetime``
 (RFC3339 timestamp).
 
+Latitude and Longitude are rounded to 4 decimal places (~10m, plenty given the uncertainty in the GFS models), altitude is rounded to the nearest metre, and datetime to the nearest second.
+
 .. list-table::
    :header-rows: 1
 
@@ -221,10 +223,10 @@ Example (truncated for brevity):
            "longitude": 0.01
          },
          {
-           "altitude": 29997.65625,
-           "datetime": "2014-08-20T00:39:59.53125Z",
-           "latitude": 50.016585320900354,
-           "longitude": 1.0037172612852707
+           "altitude": 29998,
+           "datetime": "2014-08-20T00:39:59Z",
+           "latitude": 50.0165,
+           "longitude": 1.0037
          }
        ]
      },
@@ -232,16 +234,16 @@ Example (truncated for brevity):
        "stage": "descent",
        "trajectory": [
          {
-           "altitude": 29997.65625,
-           "datetime": "2014-08-20T00:39:59.53125Z",
-           "latitude": 50.016585320900354,
-           "longitude": 1.0037172612852707
+           "altitude": 29998,
+           "datetime": "2014-08-20T00:39:59Z",
+           "latitude": 50.0165,
+           "longitude": 1.0037
          },
          {
-           "altitude": 69.78466142247058,
-           "datetime": "2014-08-20T01:02:50.625Z",
-           "latitude": 50.01827279347765,
-           "longitude": 1.2934223933861644
+           "altitude": 70,
+           "datetime": "2014-08-20T01:02:50Z",
+           "latitude": 50.0182,
+           "longitude": 1.2934
          }
        ]
      }
@@ -258,8 +260,8 @@ Example:
 .. code-block:: json
 
    "metadata": {
-     "complete_datetime": "2014-08-19T21:32:52.036925Z",
-     "start_datetime": "2014-08-19T21:32:51.929028Z"
+     "complete_datetime": "2014-08-19T21:32:52Z",
+     "start_datetime": "2014-08-19T21:32:52Z"
    }
 
 Launch Estimate Fragment
@@ -272,8 +274,8 @@ included as a fragment, for easy access.
     "launch_estimate": {
       "altitude": 3.75,
       "datetime": "2021-10-03T23:14:26Z",
-      "latitude": -34.95080634777029,
-      "longitude": 138.51215389728895
+      "latitude": -34.9508,
+      "longitude": 138.5121
     }
 
 

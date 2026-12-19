@@ -32,7 +32,7 @@ def format_csv(data):
     _output = "datetime,latitude,longitude,altitude\n"
     for stage in data["prediction"]:
         for point in stage["trajectory"]:
-            _output += f"{point['datetime']},{point['latitude']:.5f},{point['longitude']:.5f},{point['altitude']:.1f}\n"
+            _output += f"{point['datetime']},{point['latitude']:.4f},{point['longitude']:.4f},{point['altitude']:d}\n"
 
     # Generate filename
     _start_datestr = data["request"]["launch_datetime"]

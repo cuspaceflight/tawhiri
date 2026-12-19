@@ -23,7 +23,7 @@ def format_kml(data):
     _linestring_coords = ""
     for stage in data["prediction"]:
         for point in stage["trajectory"]:
-            _linestring_coords += f"{point['longitude']:.5f},{point['latitude']:.5f},{point['altitude']:.1f}\n"
+            _linestring_coords += f"{point['longitude']:.4f},{point['latitude']:.4f},{point['altitude']:d}\n"
 
     # Flight Path Descriptions
     if data['request']['profile'] == "standard_profile":
@@ -51,8 +51,8 @@ def format_kml(data):
         _launch = f"""
 <Placemark>
 <name>Balloon Launch</name>
-<description>Balloon launch at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Balloon launch at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         # Burst
@@ -60,8 +60,8 @@ def format_kml(data):
         _burst = f"""
 <Placemark>
 <name>Balloon Burst</name>
-<description>Balloon burst at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Balloon burst at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         # Landing
@@ -69,8 +69,8 @@ def format_kml(data):
         _landing = f"""
 <Placemark>
 <name>Balloon Landing</name>
-<description>Balloon landing at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Balloon landing at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         _placemarks += _launch + _burst + _landing
@@ -83,8 +83,8 @@ def format_kml(data):
         _launch = f"""
 <Placemark>
 <name>Balloon Launch</name>
-<description>Balloon launch at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Balloon launch at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         # Float Start
@@ -92,8 +92,8 @@ def format_kml(data):
         _float = f"""
 <Placemark>
 <name>Float Start</name>
-<description>Float start at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Float start at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         # Prediction End
@@ -101,8 +101,8 @@ def format_kml(data):
         _end = f"""
 <Placemark>
 <name>Prediction End</name>
-<description>Prediction end at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Prediction end at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         _placemarks += _launch + _float + _end
@@ -113,16 +113,16 @@ def format_kml(data):
         _start = f"""
 <Placemark>
 <name>Start</name>
-<description>Start at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Start at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         _point = data["prediction"][-1]['trajectory'][-1]
         _launch = f"""
 <Placemark>
 <name>Launch Prediction</name>
-<description>Launch predicted at {_point['latitude']:.5f},{_point['longitude']:.5f}, at {_point['datetime']}.</description>
-<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.5f},{_point['latitude']:.5f},{_point['altitude']:.1f}</coordinates></Point>
+<description>Launch predicted at {_point['latitude']:.4f},{_point['longitude']:.4f}, at {_point['datetime']}.</description>
+<Point><altitudeMode>absolute</altitudeMode><coordinates>{_point['longitude']:.4f},{_point['latitude']:.4f},{_point['altitude']:d}</coordinates></Point>
 </Placemark>
 """
         _placemarks += _start + _launch
